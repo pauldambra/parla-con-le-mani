@@ -3,6 +3,10 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script>
+            // Browsers only allow the camera on secure pages.
+            if (!isSecureContext) location.protocol = 'https:'
+        </script>
         <!-- Keeps the privacy promise below: MediaPipe would otherwise send usage statistics to Google. -->
         <meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: https://storage.googleapis.com/mediapipe-models/" />
         <meta name="description" content="Do an Italian hand gesture at your webcam and get subtitles." />

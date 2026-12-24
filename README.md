@@ -2,7 +2,7 @@
 
 Do an Italian hand gesture at your webcam and get subtitles.
 
-**[Try it](https://pauldambra.github.io/parla-con-le-mani/)**. Your video never leaves your computer.
+**[Try it](https://pauldambra.dev/parla-con-le-mani/)**. Your video never leaves your computer.
 
 ```bash
 npm install

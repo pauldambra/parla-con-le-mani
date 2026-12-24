@@ -23,6 +23,13 @@ body { height: 100dvh; display: flex; flex-direction: column; background: var(--
 #italian { font: italic 700 clamp(2rem, 6vw, 4.5rem) / 1.1 'Bodoni Moda Variable', serif; }
 #translation { margin-top: 0.4rem; font-size: clamp(1.1rem, 2.6vw, 1.8rem); font-weight: 600; color: var(--subtitle); text-shadow: 0 2px 4px #000; }
 
+#teacher {
+    position: absolute; top: 1rem; left: 1rem; width: min(32%, 36vh); aspect-ratio: 1; object-fit: cover;
+    transform: scaleX(-1); background: var(--pine); border: 3px solid var(--subtitle); border-radius: 12px;
+}
+#meter { width: min(26rem, 80%); height: 0.8rem; margin: 0.8rem auto 0; border-radius: 99px; background: rgb(255 255 255 / 0.25); overflow: hidden; }
+#meter div { height: 100%; width: 100%; background: var(--subtitle); transform-origin: left; transform: scaleX(0); transition: transform 0.15s linear; }
+
 #welcome { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; text-align: center; background: var(--night); }
 #welcome h1 { font: italic 700 clamp(2.8rem, 10vw, 7rem) / 1 'Bodoni Moda Variable', serif; text-wrap: balance; }
 #welcome p { font-size: 1.2rem; }
@@ -38,6 +45,9 @@ button:disabled { opacity: 0.6; cursor: default; }
 button.primary { background: var(--red); border-color: var(--red); }
 
 #controls { padding: 0.75rem 1rem; border-top: 1px solid var(--line); }
+#modes { display: flex; gap: 0.4rem; margin-bottom: 0.6rem; }
+#modes button { padding: 0.3rem 0.9rem; font-size: 0.9rem; }
+#modes button[aria-pressed='true'] { background: var(--snow); color: var(--night); }
 #gestures { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 #gestures button { flex: 1 0 auto; padding: 0.4rem 0.7rem; font-weight: 500; font-size: 0.9rem; white-space: nowrap; }
 #gestures button[aria-pressed='true'] { border-color: var(--subtitle); }
@@ -45,3 +55,4 @@ button.primary { background: var(--red); border-color: var(--red); }
 #gestures span { display: inline-block; font-size: 1.3rem; margin-right: 0.6rem; vertical-align: -0.1em; }
 #lesson { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding-top: 0.6rem; min-height: 3.4rem; }
 #how { flex: 1 1 20rem; color: var(--muted); }
+#gestures .mark { margin-left: 0.5rem; color: var(--subtitle); font-weight: 700; }

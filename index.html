@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- Keeps the privacy promise below: MediaPipe would otherwise send usage statistics to Google. -->
+        <meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: https://storage.googleapis.com/mediapipe-models/" />
+        <meta name="description" content="Do an Italian hand gesture at your webcam and get subtitles." />
+        <title>Parla con le mani</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤌</text></svg>" />
+        <script type="module" src="/src/main.js"></script>
+    </head>
+    <body>
+        <main id="stage">
+            <video id="video" playsinline muted></video>
+            <canvas id="canvas"></canvas>
+            <div id="subtitle" aria-live="polite" hidden>
+                <p id="italian" lang="it"></p>
+                <p id="translation"></p>
+            </div>
+            <section id="welcome">
+                <h1 lang="it">Parla con le mani</h1>
+                <p>Talk with your hands. Get subtitles.</p>
+                <div class="actions">
+                    <button id="use-camera" class="primary">Turn on the camera</button>
+                    <button id="use-puppet">Watch the puppet</button>
+                </div>
+                <p id="problem" role="alert"></p>
+                <p class="small">Your video never leaves this computer.</p>
+            </section>
+        </main>
+        <footer id="controls" hidden>
+            <nav id="gestures" aria-label="Gestures"></nav>
+            <div id="lesson">
+                <p id="how">Pick a gesture to see how it goes.</p>
+                <button id="teach" hidden>Teach it my version</button>
+                <button id="forget" hidden>Forget my lessons</button>
+            </div>
+        </footer>
+    </body>
+</html>

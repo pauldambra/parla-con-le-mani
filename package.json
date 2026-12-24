@@ -1,0 +1,22 @@
+{
+  "name": "parla-con-le-mani",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:wasm": "asc assembly/net.ts -o src/net.wasm -O3 --runtime stub --use abort=",
+    "train": "npm run build:wasm && node scripts/train.js",
+    "test": "node --test",
+    "dev": "vite",
+    "build": "npm run build:wasm && vite build --base ./ && npm run licences",
+    "licences": "cp node_modules/@mediapipe/tasks-vision/LICENSE dist/LICENSE-mediapipe.txt && cp node_modules/@mediapipe/tasks-vision/NOTICE dist/NOTICE-mediapipe.txt && cp node_modules/@fontsource-variable/bodoni-moda/LICENSE dist/LICENSE-bodoni-moda.txt"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@mediapipe/tasks-vision": "1.5.0"
+  },
+  "devDependencies": {
+    "assemblyscript": "^0.28.21",
+    "vite": "^8.4.6"
+  },
+  "license": "MIT"
+}

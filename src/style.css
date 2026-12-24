@@ -1,0 +1,47 @@
+:root {
+    color-scheme: dark;
+    --night: #0d1512;
+    --pine: #16251f;
+    --line: #2c4238;
+    --snow: #f3f5ef;
+    --muted: #a9b8af;
+    --subtitle: #ffe14d;
+    --red: #c8202f;
+    font: 16px/1.45 system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { height: 100dvh; display: flex; flex-direction: column; background: var(--night); color: var(--snow); }
+
+#stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#video, #canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+#subtitle {
+    position: absolute; inset: auto 0 0; padding: 4rem 1rem 1.25rem; text-align: center;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+}
+#italian { font: italic 700 clamp(2rem, 6vw, 4.5rem) / 1.1 'Bodoni Moda Variable', serif; }
+#translation { margin-top: 0.4rem; font-size: clamp(1.1rem, 2.6vw, 1.8rem); font-weight: 600; color: var(--subtitle); text-shadow: 0 2px 4px #000; }
+
+#welcome { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; text-align: center; background: var(--night); }
+#welcome h1 { font: italic 700 clamp(2.8rem, 10vw, 7rem) / 1 'Bodoni Moda Variable', serif; text-wrap: balance; }
+#welcome p { font-size: 1.2rem; }
+#welcome .small { font-size: 0.9rem; color: var(--muted); }
+#problem { color: var(--subtitle); max-width: 45ch; }
+#problem:empty { display: none; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; }
+
+button { font: inherit; font-weight: 600; color: inherit; background: var(--pine); border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 1.1rem; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible { outline: 3px solid var(--subtitle); outline-offset: 2px; }
+button:disabled { opacity: 0.6; cursor: default; }
+button.primary { background: var(--red); border-color: var(--red); }
+
+#controls { padding: 0.75rem 1rem; border-top: 1px solid var(--line); }
+#gestures { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#gestures button { flex: 1 0 auto; padding: 0.4rem 0.7rem; font-weight: 500; font-size: 0.9rem; white-space: nowrap; }
+#gestures button[aria-pressed='true'] { border-color: var(--subtitle); }
+#gestures button.spoken { background: var(--red); border-color: var(--red); }
+#gestures span { display: inline-block; font-size: 1.3rem; margin-right: 0.6rem; vertical-align: -0.1em; }
+#lesson { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding-top: 0.6rem; min-height: 3.4rem; }
+#how { flex: 1 1 20rem; color: var(--muted); }

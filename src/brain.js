@@ -19,7 +19,11 @@ export async function createBrain(wasmBytes) {
             input.set(toFeatures(frames))
             net.predict()
             const best = output.indexOf(Math.max(...output))
-            return { label: LABELS[best], confidence: output[best] }
+            return {
+                label: LABELS[best],
+                confidence: output[best],
+                chances: Object.fromEntries(LABELS.map((label, i) => [label, output[i]])),
+            }
         },
         learn(frames, label, rate) {
             input.set(toFeatures(frames))

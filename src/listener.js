@@ -9,10 +9,12 @@ const LONGEST_JUMP = 0.35 // picture heights a wrist can move between frames
 // is matched to the closest hand from the frame before.
 export function createListener(brain) {
     let followed = []
+    let now = 0
 
     return {
         // Takes { t, face, hands } and returns the gestures being performed.
         see({ t, face, hands }) {
+            now = t
             followed = followed.filter((f) => t - f.t <= FORGET_SECONDS)
             const pairs = hands
                 .flatMap((hand) => {
@@ -39,6 +41,8 @@ export function createListener(brain) {
                 })
                 .filter(Boolean)
         },
+        // The latest raw guess for each hand in view.
+        readings: () => followed.filter((f) => f.t === now).flatMap((f) => f.interpreter.reading() ?? []),
         // The recent frames of the highest hand, once there are enough to learn from.
         raisedHand() {
             const [highest] = [...followed].sort((a, b) => a.wrist[1] - b.wrist[1])

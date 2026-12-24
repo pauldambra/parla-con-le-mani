@@ -18,15 +18,18 @@
         <main id="stage">
             <video id="video" playsinline muted></video>
             <canvas id="canvas"></canvas>
+            <canvas id="teacher" width="1280" height="720" hidden></canvas>
             <div id="subtitle" aria-live="polite" hidden>
                 <p id="italian" lang="it"></p>
                 <p id="translation"></p>
+                <div id="meter" hidden><div></div></div>
             </div>
             <section id="welcome">
                 <h1 lang="it">Parla con le mani</h1>
-                <p>Talk with your hands. Get subtitles.</p>
+                <p>Talk with your hands. Get subtitles. Or take lessons from a puppet.</p>
                 <div class="actions">
-                    <button id="use-camera" class="primary">Turn on the camera</button>
+                    <button id="use-camera" class="primary">Translate me</button>
+                    <button id="use-school" class="primary">Teach me</button>
                     <button id="use-puppet">Watch the puppet</button>
                 </div>
                 <p id="problem" role="alert"></p>
@@ -34,9 +37,15 @@
             </section>
         </main>
         <footer id="controls" hidden>
+            <div id="modes" role="group" aria-label="Mode">
+                <button data-mode="translate">Translate</button>
+                <button data-mode="learn">Learn</button>
+            </div>
             <nav id="gestures" aria-label="Gestures"></nav>
             <div id="lesson">
                 <p id="how">Pick a gesture to see how it goes.</p>
+                <button id="again" hidden>Try again</button>
+                <button id="next" class="primary" hidden>Next gesture</button>
                 <button id="teach" hidden>Teach it my version</button>
                 <button id="forget" hidden>Forget my lessons</button>
             </div>
